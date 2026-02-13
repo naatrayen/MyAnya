@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>my love 🌎</title>
+
+<style>
+/* ===== FIXED BACKGROUND ===== */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  min-height: 100dvh; /* mobile-safe full height */
+  background-image: url("happy.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding-top: 5vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ===== TEXT ===== */
+h1 {
+  color: #ef8e07;
+  font-size: 4vw;
+  margin: 0 10px;
+}
+
+/* ===== BUTTONS ===== */
+.buttons {
+  margin-top: 5vh;
+  display: flex;
+  justify-content: center;
+  gap: 3vw;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 10;
+}
+
+button {
+  padding: 1em 2em;
+  font-size: 1.2em;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+  z-index: 10;
+  position: relative;
+}
+
+#yes {
+  background-color: #ff4d6d;
+  color: white;
+}
+
+#no {
+  background-color: #adb5bd;
+}
+
+/* ===== RESULT SECTION ===== */
+#result {
+  display: none;
+  margin-top: 5vh;
+  z-index: 10;
+  position: relative;
+  padding: 0 5vw;
+}
+
+#result h2 {
+  color: #ef8e07;
+  font-size: 6vw;
+  margin-bottom: 2vh;
+}
+
+#result .gifs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2vw;
+  flex-wrap: wrap;
+}
+
+#result img {
+  width: 45vw;
+  max-width: 300px;
+  height: auto;
+  border-radius: 15px;
+}
+
+#result p {
+  font-size: 4vw;
+  margin-top: 2vh;
+}
+
+/* ===== HEARTS ===== */
+.heart {
+  position: fixed;
+  top: -50px;
+  animation: fall linear infinite;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-50px); }
+  100% { transform: translateY(110vh); }
+}
+
+/* ===== FIREWORKS ===== */
+.firework {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(8); opacity: 0; }
+}
+
+/* ===== CAT POPUP ===== */
+#catPopup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+}
+
+#catPopup img {
+  width: 300px;
+  max-width: 80vw;
+  border-radius: 15px;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 600px) {
+  h1 { font-size: 6vw; }
+  #result h2 { font-size: 8vw; }
+  #result p { font-size: 5vw; }
+  button { font-size: 1em; padding: 0.8em 1.5em; }
+  #result img { width: 80vw; max-width: none; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Would you be my Valentine’s Day? 💝</h1>
+
+<div class="buttons">
+  <button id="yes">Yes</button>
+  <button id="no">No</button>
+</div>
+
+<div id="result">
+  <h2>Yeah 💖</h2>
+  <div class="gifs">
+    <img src="https://media1.giphy.com/media/tsJHwLo3kwOx3rRBP0/giphy.gif">
+    <img src="https://media1.giphy.com/media/7m2HklUvR2oFkeeiDg/giphy.gif">
+  </div>
+  <p style="color: white;">I’m yours, always 💘 </p>
+
+</div>
+
+<div id="catPopup">
+  <img src="meo.jpg">
+</div>
+
+<audio id="soundNo" src="https://www.myinstants.com/media/sounds/oop.mp3"></audio>
+<audio id="romanticMusic" src="sway_with_me.mp3" loop></audio>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const result = document.getElementById("result");
+const soundNo = document.getElementById("soundNo");
+const romanticMusic = document.getElementById("romanticMusic");
+const catPopup = document.getElementById("catPopup");
+
+let yesScale = 1;
+let noCatchCount = 0;
+
+/* NO button behavior */
+function moveNoAndGrowYes() {
+  noCatchCount++;
+
+  try {
+    soundNo.currentTime = 0;
+    soundNo.play();
+  } catch(e){}
+
+  yesScale += 0.5;
+  yesBtn.style.transform = `scale(${yesScale})`;
+
+  if (noCatchCount >= 4) {
+    catPopup.style.display = "block";
+    setTimeout(() => {
+      catPopup.style.display = "none";
+      noCatchCount = 0;
+    }, 3000);
+  }
+
+  noBtn.style.position = "absolute";
+  const maxX = window.innerWidth - noBtn.offsetWidth;
+  const maxY = window.innerHeight - noBtn.offsetHeight;
+
+  noBtn.style.left = Math.random() * maxX + "px";
+  noBtn.style.top = Math.random() * maxY + "px";
+}
+
+noBtn.addEventListener("mouseenter", moveNoAndGrowYes);
+noBtn.addEventListener("click", moveNoAndGrowYes);
+
+/* Hearts */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.fontSize = (30 + Math.random() * 40) + "px";
+  heart.style.animationDuration = (2 + Math.random() * 2) + "s";
+  heart.innerHTML = "🩷";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}
+
+/* Fireworks */
+function createFirework(x, y) {
+  const firework = document.createElement("div");
+  firework.classList.add("firework");
+  firework.style.left = x + "px";
+  firework.style.top = y + "px";
+  firework.style.background =
+    `hsl(${Math.random() * 360}, 100%, 50%)`;
+  document.body.appendChild(firework);
+  setTimeout(() => firework.remove(), 1000);
+}
+
+function launchFirework() {
+  createFirework(
+    Math.random() * window.innerWidth,
+    Math.random() * window.innerHeight
+  );
+}
+
+/* YES click */
+yesBtn.addEventListener("click", () => {
+  document.querySelector(".buttons").style.display = "none";
+  result.style.display = "block";
+
+  try {
+    romanticMusic.currentTime = 0;
+    romanticMusic.play();
+  } catch(e){}
+
+  setInterval(createHeart, 200);
+  setInterval(launchFirework, 150);
+});
+</script>
+
+</body>
+</html>
