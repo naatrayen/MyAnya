@@ -11,6 +11,7 @@ html, body {
   margin: 0;
   padding: 0;
   height: 100%;
+  font-family: Arial, sans-serif;
 }
 
 body {
@@ -21,9 +22,12 @@ body {
   background-size: cover;
   background-attachment: fixed;
 
-  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
   text-align: center;
-  padding-top: 5vh;
   overflow-x: hidden;
   position: relative;
 }
@@ -32,12 +36,11 @@ body {
 h1 {
   color: #ef8e07;
   font-size: 4vw;
-  margin: 0 10px;
+  margin: 0 10px 2vh 10px;
 }
 
 /* ===== BUTTONS ===== */
 .buttons {
-  margin-top: 5vh;
   display: flex;
   justify-content: center;
   gap: 3vw;
@@ -173,7 +176,6 @@ button {
     <img src="https://media1.giphy.com/media/7m2HklUvR2oFkeeiDg/giphy.gif">
   </div>
   <p style="color: white;">I’m yours, always 💘 </p>
-
 </div>
 
 <div id="catPopup">
